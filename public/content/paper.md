@@ -9,7 +9,7 @@ layout: papers
 
 ### SIGNPOST-Bench: Benchmarking Text-Vision Conflict Resolution in Multimodal Large Language Models
 
-*arXiv 2608.04244 · Computer Vision · MLLM · Submitted to AAAI 2027*
+*arXiv 2608.04244 · Computer Vision · MLLM · Preprint*
 
 Sirun Li, Minghao Liu, Ling Dai, Yong Li, Haoxin Lyu, Junting Zhou, Fan Zhang.
 
