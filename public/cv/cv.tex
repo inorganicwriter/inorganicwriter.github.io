@@ -1,6 +1,6 @@
 %
-% Academic CV LaTeX (Updated from public/cv/cv.tex for Sirun Li)
-% Strictly 2 Full Pages | Authentic Template Architecture
+% Academic CV LaTeX (Sirun Li)
+% Strictly 2 Full Pages | Clean Typographic Hierarchy
 %
 
 \documentclass[a4paper,11pt]{article}
@@ -11,13 +11,9 @@
 \usepackage{float}
 \usepackage{ragged2e}
 \usepackage[empty]{fullpage}
-\usepackage{wrapfig}
-\usepackage{lipsum}
 \usepackage{tabularx}
 \usepackage{titlesec}
 \usepackage{geometry}
-\usepackage{marvosym}
-\usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage{multicol}
@@ -32,11 +28,11 @@
 % Page layout
 \setlength{\multicolsep}{0pt}
 \pagestyle{fancy}
-\fancyhf{} 
+\fancyhf{}
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\geometry{left=1.4cm, top=0.95cm, right=1.3cm, bottom=0.95cm}
 \setlength{\footskip}{5pt}
 
 % Hyperlink setup
@@ -48,81 +44,58 @@
     urlcolor=darkblue,
 }
 
-% Custom box settings
-\usepackage[most]{tcolorbox}
-\tcbset{
-    frame code={},
-    center title,
-    left=0pt,
-    right=0pt,
-    top=0pt,
-    bottom=0pt,
-    colback=gray!20,
-    colframe=white,
-    width=\dimexpr\textwidth\relax,
-    enlarge left by=-2mm,
-    boxsep=4pt,
-    arc=0pt,outer arc=0pt,
-}
-
 \urlstyle{same}
 \raggedright
 \setlength{\tabcolsep}{0in}
 
 % Section formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+  \vspace{-1pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
 
 % Custom commands
 \newcommand{\resumeItem}[2]{
   \item{
-    \textbf{#1}{\hspace{0.35em}#2 \vspace{-0.5mm}}
+    \textbf{#1}{\hspace{0.35em}#2 \vspace{-0.3mm}}
   }
 }
 
 \newcommand{\resumePOR}[3]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
-    \end{tabular*}
-    \vspace{-2mm}
+  \item \textbf{#1}\hspace{0.35em}{\small\textit{#2}} \hfill \textit{\footnotesize{#3}}
 }
 
 \newcommand{\resumeSubheading}[4]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\vspace{0.8mm}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
         \textbf{#1} & \textit{\footnotesize{#4}} \\
-        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+        \textit{\footnotesize{#3}} & \footnotesize{#2}\\
     \end{tabular*}
-    \vspace{-2.4mm}
+    \vspace{-1.8mm}
 }
 
 \newcommand{\resumeProject}[4]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\vspace{0.8mm}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
         \textbf{#1} & \textit{\footnotesize{#3}} \\
         \footnotesize{\textit{#2}} & \footnotesize{#4}
     \end{tabular*}
-    \vspace{-2.4mm}
+    \vspace{-1.8mm}
 }
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-2pt}}
 
+% Single-layer bullets: no bullet on headings, clean bullet on detail items
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
-\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=1.8mm, topsep=2mm]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-1.5mm}}
 
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
-\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.2em, labelsep=0.5em, itemsep=0.8mm, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1mm}}
 
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
-\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
-\newcolumntype{C}{>{\centering\arraybackslash}X}%
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=0in, label={}, itemsep=1.4mm, topsep=2mm]}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-1.5mm}}
 
 % Font
 \newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino
@@ -134,30 +107,28 @@
 \begin{center}
     {\Huge\textbf{Sirun Li}}
 \end{center}
-\vspace{-6mm}
+\vspace{-4mm}
 
 \begin{center}
     \small{
-    \href{mailto:sirun_li@stu.pku.edu.cn}{sirun\_li@stu.pku.edu.cn} \,|\, 
-    \href{https://inorganicwriter.github.io}{Website} \,|\, 
-    \href{https://github.com/inorganicwriter}{GitHub} \,|\, 
-    \href{https://scholar.google.com/citations?hl=zh-CN&user=bWZazE4AAAAJ}{Google Scholar} (Citations: 311) \,|\, Beijing, China
+    \href{mailto:sirun_li@stu.pku.edu.cn}{sirun\_li@stu.pku.edu.cn} \,|\,
+    \href{https://inorganicwriter.github.io}{Website} \,|\,
+    \href{https://github.com/inorganicwriter}{GitHub} \,|\,
+    \href{https://scholar.google.com/citations?hl=zh-CN&user=bWZazE4AAAAJ}{Google Scholar} \,|\, Beijing, China
     }
 \end{center}
-
-\vspace{-4mm}
+\vspace{-2mm}
 
 % ========== Research Interests ==========
 \section{\textbf{Research Interests}}
-\vspace{1mm}
+\vspace{2mm}
 \small{
 Evaluation and interpretability of multimodal large language models, with geospatial reasoning as the testbed; applications in GeoAI and urban science.
 }
-\vspace{-2mm}
+\vspace{0mm}
 
 % ========== Education ==========
 \section{\textbf{Education}}
-\vspace{-0.4mm}
 \resumeSubHeadingListStart
 
 \resumeSubheading
@@ -168,43 +139,39 @@ Evaluation and interpretability of multimodal large language models, with geospa
 \item \textbf{National School of Development:} Economics
 \resumeItemListEnd
 
+\resumeSubheading
+{University College London (UCL)}{London, United Kingdom}
+{Visiting Student, Centre for Advanced Spatial Analysis (CASA); Host: Prof. Huanfa Chen}{Jul -- Sep 2026}
+\resumeItemListStart
+\item Collaborated with Prof. Michael Batty and Prof. Huanfa Chen on the \textbf{MACRO-City Engine} and \textbf{GLARE}.
+\resumeItemListEnd
+
 \resumeSubHeadingListEnd
-\vspace{-6mm}
 
 % ========== Publications ==========
 \section{\textbf{Publications} \hfill \textcolor{darkblue}{\scriptsize C=Conference, P=Preprint}}
-\vspace{0.2mm}
+\vspace{1.5mm}
 \small{
 \textit{Peer-Reviewed Conference Papers}
-\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{C.2}]}, itemindent=0em, label={\textbf{[\arabic*]}}]
+\begin{enumerate}[leftmargin=*, labelsep=0.6em, align=left, widest={[\textbf{C.2}]}, itemindent=0em, topsep=1.2mm, itemsep=1.6mm]
 
-\item[\textbf{[C.1]}] Xinrun Du, Yifan Yao, Kaijing Ma, Bingli Wang, Tianyu Zheng, King Zhu, \dots, \textbf{Sirun Li}$^\dagger$, \dots, Ge Zhang. (2025). \textbf{SuperGPQA: Scaling LLM Evaluation across 285 Graduate Disciplines}. In \textit{Advances in Neural Information Processing Systems (NeurIPS 2025)}, Vancouver, Canada. \href{https://arxiv.org/abs/2502.14739}{arXiv:2502.14739} \textit{($^\dagger$Core contributor)}
+\item[\textbf{[C.1]}] Xinrun Du, Yifan Yao, Kaijing Ma, Bingli Wang, Tianyu Zheng, King Zhu, \dots, \textbf{Sirun Li}$^\dagger$, \dots, Ge Zhang. (2025). \textbf{SuperGPQA: Scaling LLM Evaluation across 285 Graduate Disciplines}. In \textit{Advances in Neural Information Processing Systems (NeurIPS 2025)}, Vancouver, Canada. \href{https://arxiv.org/abs/2502.14739}{arXiv:2502.14739} \textit{($^\dagger$\,Core contributor)}
 
 \item[\textbf{[C.2]}] Yong Li, Weiyu Zhang, Ling Dai, Jian Yang, Dacheng Yin, \textbf{Sirun Li}, Jing Lyu, Fengyun Rao, Fan Zhang. (2026). \textbf{Unified Urban Tuning: Co-Enhancing Satellite and Street View Reasoning with a Progressive Tuning Framework}. In \textit{Findings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2026 Findings)}. \href{https://openreview.net/forum?id=yXOt8zXthf}{OpenReview}
 \end{enumerate}
 
-\vspace{0.5mm}
+\vspace{1mm}
 \textit{Preprints}
-\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{C.2}]}, itemindent=0em, label={\textbf{[\arabic*]}}]
+\begin{enumerate}[leftmargin=*, labelsep=0.6em, align=left, widest={[\textbf{C.2}]}, itemindent=0em, topsep=1.2mm, itemsep=1.2mm]
 
 \item[\textbf{[P.1]}] \textbf{Sirun Li}, Minghao Liu, Ling Dai, Yong Li, Haoxin Lyu, Junting Zhou, Fan Zhang. (2026). \textbf{SIGNPOST-Bench: Benchmarking Text--Vision Conflict Resolution in Multimodal Large Language Models}. Preprint, \href{https://arxiv.org/abs/2608.04244}{arXiv:2608.04244}.
 \end{enumerate}
 }
+\vspace{-0.5mm}
 
 % ========== Selected Research Projects ==========
 \section{\textbf{Selected Research Projects}}
-\vspace{-0.4mm}
 \resumeSubHeadingListStart
-
-\resumeProject
-  {SIGNPOST-Bench: Benchmarking Text--Vision Conflict Resolution in MLLMs}
-  {First Author \& Project Lead, supervised by Prof. Fan Zhang (PKU) \,|\, [P.1], arXiv preprint}
-  {2025 -- Present}
-  {{}}
-\resumeItemListStart
-  \item Proposed a counterfactual benchmark that isolates text--vision conflict in multimodal reasoning: 5,111 image groups and 25,555 variants across four geo-localization datasets, with an automated pipeline for adversarial text and scene-coherent image edits; code and dataset released publicly.
-  \item Evaluated 20 MLLMs from seven providers and found that adversarial text increases median prediction error by 4.8$\times$; introduced the \textbf{Multimodal Conflict Robustness Score (MCRS)}, showing that conflict-resolution capability is orthogonal to clean-input accuracy and does not scale with model size.
-\resumeItemListEnd
 
 \resumeProject
   {GLARE (Geolocation Leakage Attention \& Reasoning Engine)}
@@ -235,40 +202,25 @@ Evaluation and interpretability of multimodal large language models, with geospa
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
-\vspace{-6mm}
 
-% ========== Experience ==========
-\section{\textbf{Experience}}
-\vspace{-0.4mm}
+\newpage
+
+% ========== Research & Industry Experience ==========
+\section{\textbf{Research \& Industry Experience}}
 \resumeSubHeadingListStart
-
-\resumeSubheading
-  {University College London (UCL)}{London, United Kingdom}
-  {Visiting Student, Centre for Advanced Spatial Analysis (CASA); Host: Prof. Huanfa Chen}{Jul -- Sep 2026}
-  \resumeItemListStart
-    \item Led the \textbf{MACRO-City Engine} with Prof. Michael Batty and Prof. Huanfa Chen, and advanced \textbf{GLARE} with Prof. Chen (see Projects).
-  \resumeItemListEnd
 
 \resumeSubheading
   {MIT--UF--NEU 2026 Joint Summer Research Camp}{Online}
   {Mentee (Mentor: Prof. Yunhan Zheng, PKU)}{Jun -- Aug 2026}
   \resumeItemListStart
-    \item Three-month research camp organized by MIT, the University of Florida, and Northeastern University; initiated \textbf{Urban Causal Representation Learning} (see Projects).
+    \item Three-month joint research camp organized by MIT, University of Florida, and Northeastern University; initiated \textbf{Urban Causal Representation Learning}.
   \resumeItemListEnd
 
 \resumeSubheading
   {Beijing Key Laboratory of Spatio-temporal Perception and Urban Resilience, PKU}{Beijing, China}
   {Research Assistant (Advisor: Prof. Fan Zhang)}{2024 -- Present}
   \resumeItemListStart
-    \item Contributed to a progressive tuning framework that jointly enhances MLLM reasoning on satellite and street-view imagery for urban understanding ([C.2], \textit{CVPR 2026 Findings}); lead \textbf{SIGNPOST-Bench} and \textbf{GLARE}.
-  \resumeItemListEnd
-
-\resumeSubheading
-  {SuperCoder (\href{https://github.com/inorganicwriter/SuperCoder}{github.com/inorganicwriter/SuperCoder})}{GitHub}
-  {Creator \& System Architect}{2026 -- Present}
-  \resumeItemListStart
-    \item Built an open-source desktop orchestrator for local coding agents, connecting to installed agent runtimes to dispatch development tasks with session continuation, unified runtime abstractions, and state-machine task lifecycle.
-    \item Engineered an event-sourced append-only storage engine (\texttt{log.jsonl}) with crash-resilient state recovery, workspace exclusive write locks to prevent concurrent file conflicts, and one-click Git-powered state rollback.
+    \item Contributed to a progressive tuning framework that jointly enhances MLLM reasoning on satellite and street-view imagery for urban understanding ([C.2], \textit{CVPR 2026 Findings}); lead \textbf{SIGNPOST-Bench} ([P.1]) and \textbf{GLARE}.
   \resumeItemListEnd
 
 \resumeSubheading
@@ -278,15 +230,35 @@ Evaluation and interpretability of multimodal large language models, with geospa
     \item Core contributor to \textbf{SuperGPQA} ([C.1], \textit{NeurIPS 2025}), an LLM benchmark spanning 285 graduate disciplines: question collection, expert annotation and quality-assurance pipelines, and automated large-scale evaluation with failure-mode analysis.
   \resumeItemListEnd
 
-\resumeSubheading
-  {Peking University}{Beijing, China}
-  {Teaching Assistant: Introduction to Computation (B), Fall 2026; ``Introducing Geography'', Spring 2026}{2026 -- Present}
+\resumeSubHeadingListEnd
+
+% ========== Open-Source & Engineering Projects ==========
+\section{\textbf{Open-Source \& Engineering Projects}}
+\resumeSubHeadingListStart
+
+\resumeProject
+  {SuperCoder}
+  {Creator \& System Architect}
+  {2026 -- Present}
+  {\href{https://github.com/inorganicwriter/SuperCoder}{github.com/inorganicwriter/SuperCoder}}
+  \resumeItemListStart
+    \item Built an open-source desktop orchestrator for local coding agents, connecting to installed agent runtimes to dispatch development tasks with session continuation, unified runtime abstractions, and state-machine task lifecycle.
+    \item Engineered an event-sourced append-only storage engine (\texttt{log.jsonl}) with crash-resilient state recovery, workspace exclusive write locks to prevent concurrent file conflicts, and one-click Git-powered state rollback.
+  \resumeItemListEnd
+
+\resumeProject
+  {Terminal-Bench Science (Earth \& Atmospheric Sciences)}
+  {Open-Source Task Contributor (PR under review)}
+  {Dec 2026}
+  {\href{https://github.com/harbor-framework/terminal-bench-science/pull/3088}{GitHub PR \#3088}}
+  \resumeItemListStart
+    \item Authored a scientific agent benchmark task on multi-temporal Sentinel-2 cloud and shadow surface reflectance inversion (two-stream radiative transfer, SWIR absorption, adjacency effects), including containerized Harbor environment, oracle solver, and 13 calibrated evaluation gates across 30 scenes (CI validation passed).
+  \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
-% ========== Leadership Experience ==========
-\section{\textbf{Leadership Experience}}
-\vspace{-0.4mm}
+% ========== Teaching & Leadership ==========
+\section{\textbf{Teaching \& Leadership}}
 \resumeSubHeadingListStart
 
 \resumeSubheading
@@ -296,65 +268,33 @@ Evaluation and interpretability of multimodal large language models, with geospa
     \item Oversee strategic planning and overall club operations; spearheaded the \textbf{``Clab V2''} cloud computing platform project, managing frontend--backend integration and the full development lifecycle.
   \resumeItemListEnd
 
+\resumeSubheading
+  {Peking University}{Beijing, China}
+  {Teaching Assistant: Introduction to Computation (B) (Fall 2026); ``Introducing Geography'' (Spring 2026)}{2026 -- Present}
+
 \resumeSubHeadingListEnd
 
 % ========== Honors and Awards ==========
 \section{\textbf{Honors and Awards}}
-\vspace{-0.4mm}
-\resumeSubHeadingListStart
+\begin{itemize}[leftmargin=0in, label={}, itemsep=1.2mm, parsep=0pt, topsep=2mm]
 
-\resumeProject
-  {Peking University Merit Student}
-  {Peking University}
-  {2024, 2025, 2026}
-  {{}}
+\resumePOR{Peking University Merit Student}{--- Peking University}{2024, 2025, 2026}
+\resumePOR{Huanyu Scholarship}{--- Peking University}{2025}
+\resumePOR{China National Petroleum Corporation (CNPC) Scholarship}{--- Peking University}{2024}
+\resumePOR{3rd PKU HPCGame (High-Performance Computing): Third Prize}{--- Peking University}{2026}
+\resumePOR{GeekGame (``Jinghua Cup'' Cybersecurity): Offline 3rd \& Online Excellence}{--- PKU \& Tsinghua}{2025}
+\resumePOR{``Jiang Zehan Cup'' Mathematical Modeling: 2nd Prize (22nd), 3rd Prize (23rd)}{--- PKU}{2025, 2026}
+\resumePOR{iGEM Grand Jamboree: Global Gold; 3rd China Synbio Challenge: National Gold}{--- iGEM / CSBT}{2024}
 
-\resumeProject
-  {Huanyu Scholarship}
-  {Peking University}
-  {2025}
-  {{}}
-
-\resumeProject
-  {China National Petroleum Corporation (CNPC) Scholarship}
-  {Peking University}
-  {2024}
-  {{}}
-
-\resumeProject
-  {3rd PKU HPCGame (High-Performance Computing Comprehensive Ability Competition): Third Prize}
-  {Peking University}
-  {2026}
-  {{}}
-
-\resumeProject
-  {GeekGame (``Jinghua Cup'' Cybersecurity Competition): Offline Third Place \& Online Award of Excellence}
-  {Co-hosted by Peking University \& Tsinghua University}
-  {2025}
-  {{}}
-
-\resumeProject
-  {``Jiang Zehan Cup'' Mathematical Modeling Competition: Second Prize (22nd), Third Prize (23rd)}
-  {School of Mathematical Sciences, Peking University}
-  {2025, 2026}
-  {{}}
-
-\resumeProject
-  {iGEM Grand Jamboree: Global Gold Medal; 3rd China Synbio Challenge: National Gold Medal}
-  {iGEM Foundation; Synthetic Biology Branch of the Chinese Society of Biotechnology}
-  {2024}
-  {{}}
-
-\resumeSubHeadingListEnd
+\end{itemize}\vspace{-1.5mm}
 
 % ========== Skills ==========
 \section{\textbf{Skills}}
-\vspace{-0.4mm}
- \resumeHeadingSkillStart
+\resumeHeadingSkillStart
   \resumeSubItem{Programming Languages:}{Python, C++, JavaScript, SQL, \LaTeX}
   \resumeSubItem{AI \& Machine Learning:}{PyTorch, Transformers, vLLM, GeoAI, Vision-Language Models, Interpretability}
   \resumeSubItem{GIS \& Remote Sensing Software:}{ArcGIS, QGIS, ENVI, Google Earth Engine (GEE), PostGIS, GDAL/OGR}
   \resumeSubItem{Development \& Ops:}{Linux, Docker, Git, Full-stack Development, High-Performance Computing}
- \resumeHeadingSkillEnd
+\resumeHeadingSkillEnd
 
 \end{document}
