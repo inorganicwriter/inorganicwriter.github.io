@@ -174,13 +174,13 @@ Evaluation and interpretability of multimodal large language models, with geospa
 \resumeSubHeadingListStart
 
 \resumeProject
-  {GLARE (Geolocation Leakage Attention \& Reasoning Engine)}
+  {GLARE: Auditing MLLM Visual Attention Faithfulness and Geographic Privacy}
   {Project Lead, co-supervised by Prof. Fan Zhang (PKU) and Prof. Huanfa Chen (UCL)}
   {2025 -- Present}
   {{}}
 \resumeItemListStart
-  \item Designed an MLLM interpretability framework that triangulates white-box cross-attention grounding, verbalized clue analysis, and human mouse-attention proxies to study geographic privacy leakage in street-view imagery.
-  \item Built pipelines for attention extraction, calibrated risk scoring, and bias analysis (bootstrap CI, FDR correction, effect sizes), covering internal--output alignment, model--human attention gaps, predictive validity, and systematic bias.
+  \item Designed a white-box interpretability framework that force-decodes stored MLLM responses to extract per-clue, generation-time image-token attention, auditing spatial alignment against verbalized boxes via a shuffled-map null that removes positional priors (e.g., attention sinks).
+  \item Built an end-to-end evaluation, equal-area blurring intervention, and statistical bias pipeline (cluster bootstrap CIs, FDR, effect sizes) across 5 open-weight MLLM architecture families on im2gps3k, IMAGEO, and GLDv2.
 \resumeItemListEnd
 
 \resumeProject
@@ -242,7 +242,7 @@ Evaluation and interpretability of multimodal large language models, with geospa
   {2026 -- Present}
   {\href{https://github.com/inorganicwriter/SuperCoder}{github.com/inorganicwriter/SuperCoder}}
   \resumeItemListStart
-    \item Built an open-source desktop orchestrator for local coding agents, connecting to installed agent runtimes to dispatch development tasks with session continuation, unified runtime abstractions, and state-machine task lifecycle.
+    \item Built an open-source desktop orchestrator connecting six local coding agents (\textbf{Codex, Claude Code, OpenCode, Antigravity, DeepSeek Harness, Kimi Code}) via unified runtime abstractions (ACP/CLI/local services), supporting session continuation and state-machine task lifecycle.
     \item Engineered an event-sourced append-only storage engine (\texttt{log.jsonl}) with crash-resilient state recovery, workspace exclusive write locks to prevent concurrent file conflicts, and one-click Git-powered state rollback.
   \resumeItemListEnd
 
