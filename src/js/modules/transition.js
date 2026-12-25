@@ -3,15 +3,32 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let isTransitioning = false;
 
 const PAGE_NAMES = {
-    'index.html': 'Home',
-    'about.html': 'About',
-    'paper.html': 'Publications',
-    'contact.html': 'Contact',
-    '404.html': 'Not Found'
+    '/': 'Home',
+    '/index.html': 'Home',
+    '/about.html': 'About',
+    '/paper.html': 'Publications',
+    '/essays.html': 'Essays',
+    '/contact.html': 'Contact',
+    '/404.html': 'Not Found',
 };
 
-// Never intercept these — let the browser handle them natively
-const SKIP_EXT = /\.(pdf|jpe?g|png|gif|svg|webp|docx?|xlsx?|zip|tar|gz|rar)$/i;
+// Never intercept static assets, feeds, or downloadable files
+const SKIP_EXT = /\.(pdf|xml|rss|atom|json|txt|tex|jpe?g|png|gif|svg|webp|docx?|xlsx?|zip|tar|gz|rar)$/i;
+
+function normalizePathname(pathname) {
+    if (!pathname || pathname === '/index.html') return '/';
+    return pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
+}
+
+function resolvePageLabel(pathname) {
+    const norm = normalizePathname(pathname);
+    if (PAGE_NAMES[norm]) return PAGE_NAMES[norm];
+    if (norm.startsWith('/essays/')) {
+        const slug = norm.replace(/^\/essays\//, '').replace(/\.html$/, '');
+        return 'essays/' + (slug.length > 22 ? slug.slice(0, 22) + '…' : slug);
+    }
+    return norm.replace(/^\//, '').replace(/\.html$/, '') || 'Home';
+}
 
 function wait(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -36,20 +53,17 @@ function typeText(el, text, speed) {
     });
 }
 
-async function performTransition(href) {
+async function performTransition(targetUrl, pathname) {
     isTransitioning = true;
     let overlay = null;
 
-    // Safety net: if navigation doesn't unload the page within 3s
-    // (e.g. browser downloaded a file instead of navigating), force
-    // a cleanup so the overlay never traps the user.
     const safetyNet = setTimeout(() => {
         if (overlay) overlay.remove();
         isTransitioning = false;
     }, 3000);
 
     try {
-        const pageName = PAGE_NAMES[href] || href.replace(/\.html$/, '');
+        const pageName = resolvePageLabel(pathname);
         const text = '> loading ' + pageName + '...';
 
         overlay = document.createElement('div');
@@ -82,43 +96,57 @@ async function performTransition(href) {
             sheet.classList.add('active');
         });
 
-        await wait(440);
-        await typeText(line, text, 32);
-        await wait(360);
+        // Let the paper sheet settle from the platen roller, then strike keys rhythmically
+        await wait(320);
+        await typeText(line, text, 26);
+        await wait(240);
 
         sheet.classList.add('exit');
-        await wait(80);
+        await wait(60);
         overlay.classList.add('solid');
-        await wait(300);
+        await wait(200);
 
         try {
             sessionStorage.setItem('tw-transition', Date.now().toString());
         } catch (e) {}
         clearTimeout(safetyNet);
-        window.location.href = href;
+        window.location.href = targetUrl;
     } catch (err) {
         clearTimeout(safetyNet);
         if (overlay) overlay.remove();
         isTransitioning = false;
         console.error('[transition] failed, falling back', err);
-        window.location.href = href;
+        window.location.href = targetUrl;
     }
 }
 
-function shouldIntercept(link) {
+function shouldIntercept(link, event) {
     if (isTransitioning) return false;
+    if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return false;
+    }
 
     const href = link.getAttribute('href');
     if (!href) return false;
-    if (link.target === '_blank') return false;
+    if (link.target && link.target !== '_self') return false;
     if (link.hasAttribute('download')) return false;
     if (link.classList.contains('pdf-link')) return false;
-    if (link.hostname !== window.location.hostname) return false;
     if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return false;
-    if (SKIP_EXT.test(href)) return false;
+    if (link.origin !== window.location.origin) return false;
+    if (SKIP_EXT.test(link.pathname)) return false;
 
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-    if (href === currentPath) return false;
+    const currentNorm = normalizePathname(window.location.pathname);
+    const targetNorm = normalizePathname(link.pathname);
+    if (currentNorm === targetNorm && link.search === window.location.search) {
+        return false;
+    }
 
     return true;
 }
@@ -127,10 +155,12 @@ export function initTypewriterTransition() {
     if (prefersReducedMotion) return;
 
     document.querySelectorAll('a').forEach(link => {
+        if (link.dataset.twBound === 'true') return;
+        link.dataset.twBound = 'true';
         link.addEventListener('click', function (e) {
-            if (!shouldIntercept(this)) return;
+            if (!shouldIntercept(this, e)) return;
             e.preventDefault();
-            performTransition(this.getAttribute('href'));
+            performTransition(this.href, this.pathname);
         });
     });
 }

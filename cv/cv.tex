@@ -123,7 +123,7 @@
 \section{\textbf{Research Interests}}
 \vspace{2mm}
 \small{
-Evaluation and interpretability of multimodal large language models, with geospatial reasoning as the testbed; applications in GeoAI and urban science.
+Multimodal LLM understanding, interpretability, and post-training; quantitative geography, urban systems, and spatial economics; AI for Science (AI4S).
 }
 \vspace{0mm}
 
@@ -174,13 +174,13 @@ Evaluation and interpretability of multimodal large language models, with geospa
 \resumeSubHeadingListStart
 
 \resumeProject
-  {GLARE: Auditing MLLM Visual Attention Faithfulness and Geographic Privacy}
+  {GLARE \& InfoZoom: MLLM Attention Faithfulness and Active Visual Zoom-In}
   {Project Lead, co-supervised by Prof. Fan Zhang (PKU) and Prof. Huanfa Chen (UCL)}
   {2025 -- Present}
   {{}}
 \resumeItemListStart
-  \item Designed a white-box interpretability framework that force-decodes stored MLLM responses to extract per-clue, generation-time image-token attention, auditing spatial alignment against verbalized boxes via a shuffled-map null that removes positional priors (e.g., attention sinks).
-  \item Built an end-to-end evaluation, equal-area blurring intervention, and statistical bias pipeline (cluster bootstrap CIs, FDR, effect sizes) across 5 open-weight MLLM architecture families on im2gps3k, IMAGEO, and GLDv2.
+  \item Designed a white-box attention audit triangulating ViT encoder rollout, generation-time span-averaged decoder grounding, a 534-document expert visual-search corpus, shuffled-map nulls, and equal-area occlusion across six open-weight MLLMs on im2gps3k, IMAGEO, and GLDv2.
+  \item Paired necessity auditing with \textbf{InfoZoom}: crop information-gain ($\Delta$SI) guided GRPO zoom-in post-training and sparse visual-token routing on Qwen4-35B-A3B for budget-aware high-resolution visual reasoning.
 \resumeItemListEnd
 
 \resumeProject
@@ -189,16 +189,16 @@ Evaluation and interpretability of multimodal large language models, with geospa
   {2025 -- Present}
   {{}}
 \resumeItemListStart
-  \item Building an ecology-informed stock--flow diagnostic across 302 cities in 135 countries, integrating 12 satellite and geospatial data streams to separate fast-changing surface and atmospheric processes (Flow) from persistent built and ecological context (Stock); validated using COVID-19 as an exogenous shock.
+  \item Built an ecology-informed stock--flow diagnostic across 302 cities in 135 countries (covering 149 cities lacking official economic records), integrating 12 satellite streams to separate fast surface/atmospheric processes (Flow) from persistent built/ecological context (Stock); validated via COVID-19 matched counterfactuals.
 \resumeItemListEnd
 
 \resumeProject
-  {Urban Causal Representation Learning}
-  {First Author, supervised by Prof. Yunhan Zheng (PKU) \,|\, Ongoing}
-  {Summer 2026 -- Present}
+  {HDRE: Learning Transferable Urban Intervention-Response Representations}
+  {First Author, supervised by Prof. Yunhan Zheng (PKU) \,|\, Manuscript in preparation}
+  {May 2026 -- Present}
   {{}}
 \resumeItemListStart
-  \item Developing a causal representation-learning framework that learns transferable, grid-level representations of heterogeneous treatment responses from multi-source urban panel data (housing, POI, population, nighttime lights), using matching, generalized synthetic control, and matrix completion to construct causal response labels for treated grids.
+  \item Proposed a Heterogeneous Dual-branch Response Encoder (HDRE) trained with fixed-precedent query-replacement contrast and reliability-aware fusion on counterfactual estimates (matching, generalized synthetic control, matrix completion) across 44 Chinese metro cities to retrieve comparable planning precedents in unseen cities.
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -211,16 +211,16 @@ Evaluation and interpretability of multimodal large language models, with geospa
 
 \resumeSubheading
   {MIT--UF--NEU 2026 Joint Summer Research Camp}{Online}
-  {Mentee (Mentor: Prof. Yunhan Zheng, PKU)}{Jun -- Aug 2026}
+  {Mentee (Mentor: Prof. Yunhan Zheng, PKU)}{May -- Sep 2026}
   \resumeItemListStart
-    \item Three-month joint research camp organized by MIT, University of Florida, and Northeastern University; initiated \textbf{Urban Causal Representation Learning}.
+    \item Joint summer research program organized by MIT, UF, and Northeastern University; initiated \textbf{HDRE}.
   \resumeItemListEnd
 
 \resumeSubheading
   {Beijing Key Laboratory of Spatio-temporal Perception and Urban Resilience, PKU}{Beijing, China}
   {Research Assistant (Advisor: Prof. Fan Zhang)}{2024 -- Present}
   \resumeItemListStart
-    \item Contributed to a progressive tuning framework that jointly enhances MLLM reasoning on satellite and street-view imagery for urban understanding ([C.2], \textit{CVPR 2026 Findings}); lead \textbf{SIGNPOST-Bench} ([P.1]) and \textbf{GLARE}.
+    \item Contributed to progressive satellite and street-view MLLM tuning ([C.2], \textit{CVPR 2026 Findings}); lead \textbf{SIGNPOST-Bench} ([P.1]) and \textbf{GLARE \& InfoZoom}.
   \resumeItemListEnd
 
 \resumeSubheading
@@ -237,22 +237,22 @@ Evaluation and interpretability of multimodal large language models, with geospa
 \resumeSubHeadingListStart
 
 \resumeProject
+  {Terminal-Bench Science (Earth \& Atmospheric Sciences)}
+  {AI4S Benchmark Task Author (PR under review)}
+  {Dec 2026}
+  {\href{https://github.com/harbor-framework/terminal-bench-science/pull/3088}{GitHub PR \#3088}}
+  \resumeItemListStart
+    \item Authored a physics-grounded scientific agent benchmark task on multi-temporal Sentinel-2 cloud and shadow surface reflectance inversion (two-stream radiative transfer, SWIR absorption, adjacency effects), with containerized Harbor environment, reference oracle solver, and 30 calibrated verification checks across 32 scenes.
+  \resumeItemListEnd
+
+\resumeProject
   {SuperCoder}
   {Creator \& System Architect}
   {2026 -- Present}
   {\href{https://github.com/inorganicwriter/SuperCoder}{github.com/inorganicwriter/SuperCoder}}
   \resumeItemListStart
-    \item Built an open-source desktop orchestrator connecting six local coding agents (\textbf{Codex, Claude Code, OpenCode, Antigravity, DeepSeek Harness, Kimi Code}) via unified runtime abstractions (ACP/CLI/local services), supporting session continuation and state-machine task lifecycle.
-    \item Engineered an event-sourced append-only storage engine (\texttt{log.jsonl}) with crash-resilient state recovery, workspace exclusive write locks to prevent concurrent file conflicts, and one-click Git-powered state rollback.
-  \resumeItemListEnd
-
-\resumeProject
-  {Terminal-Bench Science (Earth \& Atmospheric Sciences)}
-  {Open-Source Task Contributor (PR under review)}
-  {Dec 2026}
-  {\href{https://github.com/harbor-framework/terminal-bench-science/pull/3088}{GitHub PR \#3088}}
-  \resumeItemListStart
-    \item Authored a scientific agent benchmark task on multi-temporal Sentinel-2 cloud and shadow surface reflectance inversion (two-stream radiative transfer, SWIR absorption, adjacency effects), including containerized Harbor environment, oracle solver, and 13 calibrated evaluation gates across 30 scenes (CI validation passed).
+    \item Built an open-source desktop orchestrator connecting seven local coding agents (\textbf{Codex, OpenCode, Antigravity, DeepSeek Harness, Claude Code, Qoder, Kimi Code}) via unified runtime abstractions and a loopback MCP Superagent bridge.
+    \item Engineered per-task Git worktree isolation with 3-way merge, workspace exclusive write locks, per-agent network/Docker sandboxing, and a crash-resilient append-only event log (\texttt{log.jsonl}).
   \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -292,7 +292,7 @@ Evaluation and interpretability of multimodal large language models, with geospa
 \section{\textbf{Skills}}
 \resumeHeadingSkillStart
   \resumeSubItem{Programming Languages:}{Python, C++, JavaScript, SQL, \LaTeX}
-  \resumeSubItem{AI \& Machine Learning:}{PyTorch, Transformers, vLLM, GeoAI, Vision-Language Models, Interpretability}
+  \resumeSubItem{AI \& Machine Learning:}{PyTorch, Transformers, vLLM, Post-Training (GRPO), VLMs, Interpretability, Causal Inference}
   \resumeSubItem{GIS \& Remote Sensing Software:}{ArcGIS, QGIS, ENVI, Google Earth Engine (GEE), PostGIS, GDAL/OGR}
   \resumeSubItem{Development \& Ops:}{Linux, Docker, Git, Full-stack Development, High-Performance Computing}
 \resumeHeadingSkillEnd

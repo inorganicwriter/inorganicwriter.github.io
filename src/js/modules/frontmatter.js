@@ -1,9 +1,10 @@
 export function parseFrontmatter(raw) {
-    const match = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
-    if (!match) return { data: {}, content: raw };
+    const normalized = raw.replace(/\r\n/g, '\n');
+    const match = normalized.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
+    if (!match) return { data: {}, content: normalized };
 
     const fm = match[1];
-    const content = raw.slice(match[0].length);
+    const content = normalized.slice(match[0].length);
     const data = {};
 
     fm.split('\n').forEach(line => {
@@ -17,6 +18,10 @@ export function parseFrontmatter(raw) {
             (val.startsWith("'") && val.endsWith("'"))
         ) {
             val = val.slice(1, -1);
+        } else if (val === 'true') {
+            val = true;
+        } else if (val === 'false') {
+            val = false;
         }
         data[key] = val;
     });
