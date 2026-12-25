@@ -1,7 +1,7 @@
-import { marked } from 'marked';
-import { parseFrontmatter } from './frontmatter.js';
+// Enhances pre-rendered Markdown DOM with semantic layout hooks, PDF link icons,
+// smooth avatar fade-in, and interactive tag filtering on the Essays archive page.
 
-function enhanceContent(container, layout) {
+function enhanceSemanticClasses(container, layout) {
     if (layout === 'home') {
         const firstP = container.querySelector('p:first-child');
         if (firstP && firstP.querySelector('img')) firstP.classList.add('hero-avatar');
@@ -45,9 +45,11 @@ function stylePdfLinks(container) {
 }
 
 function fadeInImages(container) {
-    container.querySelectorAll('.hero-avatar img, .profile-avatar img').forEach(img => {
+    container.querySelectorAll('.hero-avatar img, .profile-avatar img, .about-avatar img').forEach(img => {
         if (img.complete && img.naturalWidth > 0) {
-            requestAnimationFrame(() => { img.style.opacity = '1'; });
+            requestAnimationFrame(() => {
+                img.style.opacity = '1';
+            });
         } else {
             img.addEventListener('load', () => { img.style.opacity = '1'; }, { once: true });
             img.addEventListener('error', () => { img.style.opacity = '1'; }, { once: true });
@@ -55,31 +57,51 @@ function fadeInImages(container) {
     });
 }
 
-export async function loadContent(container, page) {
-    if (container.dataset.prerendered === 'true') {
-        const layout = container.dataset.layout || null;
-        enhanceContent(container, layout);
-        stylePdfLinks(container);
-        fadeInImages(container);
-        return { title: null, layout };
+function initEssaysFilter(container) {
+    const buttons = container.querySelectorAll('.essay-tag-btn');
+    if (!buttons.length) return;
+
+    const items = container.querySelectorAll('.essay-item');
+    const yearGroups = container.querySelectorAll('.essays-year-group');
+
+    function applyFilter(selectedTag) {
+        buttons.forEach(btn => {
+            const active = btn.dataset.tag === selectedTag;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        items.forEach(item => {
+            const match = selectedTag === 'all' || item.dataset.tag === selectedTag;
+            item.hidden = !match;
+        });
+
+        yearGroups.forEach(group => {
+            const hasVisible = Array.from(group.querySelectorAll('.essay-item')).some(el => !el.hidden);
+            group.hidden = !hasVisible;
+        });
     }
 
-    const file = page + '.md';
-    const url = new URL('content/' + file, document.baseURI).href;
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            applyFilter(btn.dataset.tag || 'all');
+        });
+    });
 
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' while loading ' + file);
+    // Support optional ?tag=... query parameter
+    const urlTag = new URLSearchParams(window.location.search).get('tag');
+    if (urlTag && Array.from(buttons).some(b => b.dataset.tag === urlTag)) {
+        applyFilter(urlTag);
+    }
+}
 
-    const raw = await res.text();
-    const { data, content } = parseFrontmatter(raw);
-
-    container.innerHTML = marked.parse(content);
-    container.classList.add('markdown-body', 'markdown-ready');
-    if (data.layout) container.dataset.layout = data.layout;
-
-    enhanceContent(container, data.layout);
+export function loadContent(container) {
+    const layout = container.dataset.layout || null;
+    enhanceSemanticClasses(container, layout);
     stylePdfLinks(container);
     fadeInImages(container);
-
-    return { title: data.title || null, layout: data.layout || null };
+    if (layout === 'essays') {
+        initEssaysFilter(container);
+    }
+    return { layout };
 }

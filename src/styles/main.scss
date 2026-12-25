@@ -4,6 +4,7 @@
 @use 'animations';
 @use 'pages';
 @use 'markdown';
+@use 'essays';
 @use 'transition';
 
 // Global Reset
@@ -43,7 +44,7 @@ main {
     width: 100%;
     flex: 1 0 auto;
     max-width: $content-max-width;
-    margin: 120px auto 80px auto;
+    margin: 112px auto 80px auto;
     padding: 0 20px;
     font-family: $font-family-serif;
 }
@@ -53,7 +54,7 @@ main {
     display: inline-block;
     width: 2px;
     height: 1em;
-    background-color: $text-color-primary;
+    background-color: $accent-color;
     margin-left: 2px;
     animation: cursorBlink 1s step-end infinite;
     vertical-align: text-bottom;

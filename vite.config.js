@@ -4,7 +4,7 @@ import { prerenderPlugin } from './scripts/prerender.mjs';
 
 export default defineConfig({
     root: './',
-    base: './',
+    base: '/',
     plugins: [prerenderPlugin()],
     build: {
         outDir: 'dist',
@@ -12,8 +12,9 @@ export default defineConfig({
             input: {
                 main: resolve(__dirname, 'index.html'),
                 about: resolve(__dirname, 'about.html'),
-                contact: resolve(__dirname, 'contact.html'),
                 paper: resolve(__dirname, 'paper.html'),
+                essays: resolve(__dirname, 'essays.html'),
+                contact: resolve(__dirname, 'contact.html'),
                 notFound: resolve(__dirname, '404.html'),
             },
         },

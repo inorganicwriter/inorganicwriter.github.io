@@ -1,48 +1,64 @@
 @use 'variables' as *;
 
-/* ==================== Page styles driven by Markdown primitives ====================
-   Content files are pure Markdown; layout is selected via #content[data-layout]
-   (set at runtime from each file's frontmatter) and styled on native elements.
-   Semantic classes (.hero-*, .paper-*) are assigned by enhanceContent() in
-   markdown-loader.js so the CSS does not depend on brittle sibling chains. */
+/* ==================== Page styles driven by Markdown primitives ==================== */
 
-/* ---------- Homepage hero (image floats left, text wraps right) ---------- */
-#content[data-layout="home"] .hero-avatar img {
-    float: left;
+/* ---------- Homepage hero (flex portrait + right intro column) ---------- */
+#content[data-layout="home"] .home-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+    margin-bottom: 28px;
+}
+
+#content[data-layout="home"] .hero-avatar {
+    flex-shrink: 0;
     width: 180px;
-    max-width: 180px;
-    height: auto;
-    margin: 0 40px 16px 0;
-    opacity: 0;
-    transition: opacity 0.5s ease;
+
+    img {
+        display: block;
+        width: 180px;
+        height: 180px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+    }
+}
+
+#content[data-layout="home"] .home-intro {
+    flex: 1;
+    min-width: 0;
 }
 
 #content[data-layout="home"] .hero-name {
     font-size: 32px;
-    margin-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 6px;
     letter-spacing: -0.5px;
+    line-height: 1.15;
 }
 
 #content[data-layout="home"] .hero-tagline {
     font-size: 13px;
-    color: #999;
+    color: $text-color-muted;
     font-family: $font-family-mono;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 #content[data-layout="home"] .hero-bio {
-    font-size: 16px;
+    font-size: 15.8px;
     color: $text-color-secondary;
-    margin-bottom: 16px;
-    line-height: 1.5;
+    margin-bottom: 14px;
+    line-height: 1.62;
 }
 
 #content[data-layout="home"] .hero-links {
     font-size: 14px;
     color: $text-color-secondary;
+    margin-bottom: 0;
 
     a {
-        margin-right: 16px;
+        margin: 0 2px;
     }
 }
 
@@ -51,56 +67,198 @@
     clear: both;
 }
 
-/* ---------- About page ---------- */
-#content[data-layout="profile"] .profile-avatar img {
-    float: left;
-    width: 180px;
-    max-width: 180px;
-    height: auto;
-    margin: 0 30px 16px 0;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-
-#content[data-layout="profile"] h3:first-of-type {
-    font-size: 26px;
-    font-weight: 700;
-    margin: 0 0 8px;
-    letter-spacing: -0.3px;
-}
-
-#content[data-layout="profile"] h1 {
-    clear: both;
-}
-
-/* CV / PDF download link — typewriter-style: monospace, ribbon-red, underlined */
-#content[data-layout="profile"] a.pdf-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 16px 0;
-    padding: 2px 0;
-    font-family: $font-family-mono;
-    font-size: 14px;
-    color: $accent-color;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid $accent-color;
-    text-decoration: none;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-
-    .pdf-icon {
-        display: inline-block;
-        width: 0;
-        height: 0;
-        border-left: 4px solid transparent;
-        border-right: 4px solid transparent;
-        border-top: 6px solid currentColor;
+/* ---------- About page (structured flex hero, editorial cards, two-column chronology) ---------- */
+#content[data-layout="profile"] {
+    .about-hero {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        margin-bottom: 18px;
     }
 
-    &:hover {
-        opacity: 0.6;
+    .about-avatar {
+        flex-shrink: 0;
+        width: 168px;
+
+        img {
+            display: block;
+            width: 168px;
+            height: 168px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+    }
+
+    .about-intro {
+        flex: 1;
+        min-width: 0;
+
+        h3:first-child {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 10px;
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 15.6px;
+            line-height: 1.68;
+            color: #2c2c2c;
+            margin-bottom: 0;
+        }
+    }
+
+    .about-subintro {
+        margin-bottom: 32px;
+
+        p {
+            font-size: 15.6px;
+            line-height: 1.68;
+            color: #2c2c2c;
+            margin-bottom: 14px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    > h1 {
+        clear: both;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        margin: 40px 0 18px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid $border-color;
+    }
+
+    > h1 + hr {
+        display: none;
+    }
+
+    /* Editorial research & systems cards */
+    blockquote.about-card {
+        margin: 0 0 16px;
+        padding: 14px 18px;
+        border-left: 2.5px solid $accent-color;
+        background-color: #fafafa;
+
+        .card-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 15.8px;
+            font-weight: 700;
+            color: $text-color-primary;
+            line-height: 1.4;
+        }
+
+        .card-meta {
+            font-family: $font-family-mono;
+            font-size: 12px;
+            color: $text-color-muted;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        p {
+            font-size: 14.6px;
+            line-height: 1.66;
+            color: $text-color-secondary;
+            margin-bottom: 0;
+        }
+
+        p.card-links {
+            margin-top: 8px;
+            font-family: $font-family-mono;
+            font-size: 12.5px;
+            color: $text-color-muted;
+
+            a {
+                margin: 0 1px;
+            }
+        }
+    }
+
+    /* Two-column chronology table (.tl-row always has exactly 2 children: .tl-date + .tl-content) */
+    ul:has(> li.tl-row) {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 8px;
+    }
+
+    li.tl-row {
+        display: grid;
+        grid-template-columns: 122px minmax(0, 1fr);
+        gap: 18px;
+        align-items: baseline;
+        padding: 8px 0;
+        margin-bottom: 0;
+        border-bottom: 1px dashed $border-color-light;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .tl-date {
+            font-family: $font-family-mono;
+            font-size: 12.5px;
+            color: $text-color-muted;
+            background: transparent;
+            border: none;
+            padding: 0;
+            white-space: nowrap;
+        }
+
+        .tl-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: $text-color-primary;
+
+            em {
+                color: $text-color-secondary;
+            }
+        }
+    }
+
+    /* CV / PDF download link — typewriter-style: monospace, ribbon-red, underlined */
+    a.pdf-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0 0;
+        padding: 2px 0;
+        font-family: $font-family-mono;
+        font-size: 13.5px;
+        color: $accent-color;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid $accent-color;
+        text-decoration: none;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+
+        .pdf-icon {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 6px solid currentColor;
+        }
+
+        &:hover {
+            opacity: 0.65;
+        }
     }
 }
 
@@ -109,7 +267,7 @@
     display: block;
     position: relative;
     margin: 0;
-    padding: 16px 0;
+    padding: 16px 0 10px;
     border-bottom: 1px solid $border-color-light;
     font-size: 17px;
     font-weight: 600;
@@ -117,14 +275,10 @@
 }
 
 #content[data-layout="papers"] > h3:first-of-type {
-    padding-top: 0;
+    padding-top: 4px;
 }
 
-#content[data-layout="papers"] > h3:last-of-type {
-    border-bottom: none;
-}
-
-/* Precise underline on hover (pure CSS, no markup needed) */
+/* Precise underline on hover (pure CSS) */
 #content[data-layout="papers"] h3::after {
     content: '';
     position: absolute;
@@ -140,7 +294,6 @@
     width: 100%;
 }
 
-/* meta line: the italic paragraph immediately after a title */
 #content[data-layout="papers"] .paper-meta {
     font-size: 13px;
     color: $text-color-secondary;
@@ -152,19 +305,24 @@
 #content[data-layout="papers"] .paper-detail {
     line-height: 1.6;
     margin-bottom: 8px;
-    font-size: 14px;
+    font-size: 14.5px;
     color: $text-color-secondary;
 }
 
 #content[data-layout="papers"] .paper-links {
     font-size: 13px;
-    font-family: $font-family-sans;
+    font-family: $font-family-mono;
+    margin-bottom: 20px;
 
     a {
         display: inline-block;
-        margin-right: 12px;
+        margin: 0 2px;
         color: $link-color;
         text-decoration: none;
+
+        .pdf-icon {
+            display: none;
+        }
 
         &:hover {
             color: $link-hover-color;
@@ -173,9 +331,8 @@
     }
 }
 
-/* Research interests */
-#content[data-layout="papers"] h2:last-of-type {
-    margin-top: 30px;
+#content[data-layout="papers"] h2 {
+    margin-top: 32px;
     padding-top: 20px;
     border-top: 1px solid $border-color;
     font-size: 20px;
@@ -185,9 +342,12 @@
 #content[data-layout="contact"] > p {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
     padding: 12px 0;
     border-bottom: 1px solid $border-color-light;
     font-size: 15px;
+    margin-bottom: 0;
 }
 
 #content[data-layout="contact"] > p:last-child {
@@ -197,27 +357,59 @@
 #content[data-layout="contact"] img {
     width: 20px;
     height: 20px;
-    margin-right: 12px;
-    opacity: 0.5;
+    margin-right: 10px;
+    opacity: 0.55;
     flex-shrink: 0;
 }
 
 /* ==================== Responsive ==================== */
 @media (max-width: 768px) {
-    #content[data-layout="home"] .hero-avatar img,
-    #content[data-layout="profile"] .profile-avatar img {
-        float: none;
-        display: block;
-        width: 140px;
-        margin: 0 auto 16px;
+    #content[data-layout="home"] {
+        .home-hero {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 16px;
+        }
+
+        .hero-avatar,
+        .hero-avatar img {
+            width: 140px;
+            height: 140px;
+        }
+
+        .hero-name {
+            font-size: 26px;
+        }
     }
 
-    #content[data-layout="home"] .hero-name {
-        font-size: 26px;
-    }
+    #content[data-layout="profile"] {
+        .about-hero {
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
 
-    #content[data-layout="profile"] h3:first-of-type {
-        font-size: 22px;
+        .about-avatar,
+        .about-avatar img {
+            width: 140px;
+            height: 140px;
+        }
+
+        .about-intro h3:first-child {
+            font-size: 23px;
+            text-align: center;
+        }
+
+        blockquote.about-card .card-head {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        li.tl-row {
+            grid-template-columns: 1fr;
+            gap: 2px;
+        }
     }
 
     #content[data-layout="papers"] h3 {

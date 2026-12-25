@@ -6,6 +6,7 @@ $bg-color-alt: #fafafa;
 $bg-color-footer: #f0f0f0;
 $text-color-primary: #1a1a1a;
 $text-color-secondary: #555555;
+$text-color-muted: #888888;
 $text-color-footer: #333333;
 $accent-color: #94070A; // PKU Red (北大红)
 $link-color: #1a5276;
@@ -14,11 +15,12 @@ $border-color: #dddddd;
 $border-color-light: #eeeeee;
 $blockquote-bg: #f8f8f8;
 
-// Fonts
-$font-family-serif: "Georgia", "Times New Roman", Times, serif;
-$font-family-sans: "Helvetica Neue", Arial, sans-serif;
-$font-family-mono: "Courier New", Courier, monospace;
+// Fonts (Bilingual serif stack: Georgia for Latin + refined Song/Serif fallback for CJK)
+$font-family-serif: "Georgia", "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong", "PingFang SC", "Microsoft YaHei", serif;
+$font-family-sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+$font-family-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", Courier, monospace;
 
 // Layout
 $content-max-width: 800px;
+$essay-max-width: 680px;
 $content-wide-width: 900px;

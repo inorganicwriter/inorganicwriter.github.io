@@ -34,10 +34,13 @@ jobs:
         uses: xu-cheng/latex-action@v3
         with:
           root_file: cv.tex
-          working_directory: public/cv
+          working_directory: cv
 
-      - name: Verify CV PDF
-        run: ls -la public/cv/cv.pdf
+      - name: Stage CV PDF into public/cv
+        run: |
+          mkdir -p public/cv
+          cp cv/cv.pdf public/cv/cv.pdf
+          ls -la public/cv/cv.pdf
 
       - name: Build
         run: npm run build

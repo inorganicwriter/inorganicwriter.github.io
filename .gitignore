@@ -3,8 +3,14 @@ dist
 .DS_Store
 *.local
 
-# CV PDF is compiled from cv.tex by GitHub Actions
+# CV PDF is compiled from cv/cv.tex by GitHub Actions
 public/cv/cv.pdf
+cv/*.aux
+cv/*.fdb_latexmk
+cv/*.fls
+cv/*.log
+cv/*.out
+cv/*.synctex.gz
 
 # Local PhD application files (private)
 PROFILE.md

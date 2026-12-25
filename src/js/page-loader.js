@@ -1,12 +1,64 @@
-// Academic typewriter loading animation — a sheet of paper rises and types
-// the loading message, matching the page-transition aesthetic.
+// Academic typewriter loading animation — runs once per session on initial entry,
+// and coordinates cleanly with in-site page transitions and the homepage hero typewriter.
 (function () {
     'use strict';
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function fixScrollPosition() {
+        if (!window.location.hash) {
+            window.scrollTo(0, 0);
+        }
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+    }
+
+    // Check if arriving from an internal typewriter transition.
+    // Expose a window flag BEFORE clearing sessionStorage so main.js also sees it.
+    try {
+        const ts = sessionStorage.getItem('tw-transition');
+        if (ts && Date.now() - parseInt(ts, 10) < 5000) {
+            window.__viaTypewriterTransition = true;
+            sessionStorage.removeItem('tw-transition');
+            fixScrollPosition();
+            return;
+        }
+    } catch (e) {}
+
+    if (prefersReducedMotion) {
+        fixScrollPosition();
+        return;
+    }
+
+    // Show the entry loader once per browsing session so refreshes stay smooth.
+    try {
+        if (sessionStorage.getItem('tw-loaded') === '1') {
+            fixScrollPosition();
+            return;
+        }
+        sessionStorage.setItem('tw-loaded', '1');
+    } catch (e) {}
+
+    let dismissed = false;
+    function hideLoader() {
+        if (dismissed) return;
+        dismissed = true;
+        const loader = document.getElementById('page-loader');
+        if (loader) {
+            loader.style.opacity = '0';
+            loader.style.transition = 'opacity 0.35s ease';
+            window.dispatchEvent(new CustomEvent('page-loader:dismiss'));
+            setTimeout(() => {
+                loader.remove();
+            }, 360);
+        }
+    }
+
     function createLoader() {
         if (document.getElementById('page-loader')) return;
+
+        window.__pageLoaderActive = true;
 
         const overlay = document.createElement('div');
         overlay.id = 'page-loader';
@@ -42,14 +94,8 @@
         });
 
         const fullText = '> loading inorganicwriter.github.io';
-
-        if (prefersReducedMotion) {
-            line.textContent = fullText;
-            return;
-        }
-
         let charIndex = 0;
-        const typingSpeed = 40;
+        const typingSpeed = 28;
 
         function typeChar() {
             if (charIndex < fullText.length) {
@@ -59,62 +105,25 @@
                 line.appendChild(span);
                 charIndex++;
                 setTimeout(typeChar, typingSpeed);
-            }
-        }
-
-        setTimeout(typeChar, 440);
-    }
-
-    function hideLoader() {
-        const loader = document.getElementById('page-loader');
-        if (loader) {
-            setTimeout(() => {
-                loader.style.opacity = '0';
-                loader.style.transition = 'opacity 0.4s ease';
+            } else {
+                // Let the blinking ribbon-red cursor linger briefly before lifting
                 setTimeout(() => {
-                    loader.style.display = 'none';
-                    loader.remove();
-                }, 400);
-            }, 300);
-        }
-    }
-
-    function fixScrollPosition() {
-        window.scrollTo(0, 0);
-        if ('scrollRestoration' in history) {
-            history.scrollRestoration = 'manual';
-        }
-    }
-
-    function init() {
-        if (prefersReducedMotion) {
-            fixScrollPosition();
-            return;
-        }
-
-        // Skip the loader if we just arrived via a typewriter transition —
-        // the transition overlay already provided the visual handoff, and
-        // this module executes after prerendered content is already visible.
-        try {
-            const ts = sessionStorage.getItem('tw-transition');
-            if (ts && Date.now() - parseInt(ts, 10) < 5000) {
-                sessionStorage.removeItem('tw-transition');
-                fixScrollPosition();
-                return;
+                    window.__pageLoaderActive = false;
+                    hideLoader();
+                }, 320);
             }
-        } catch (e) {}
-
-        createLoader();
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', createLoader);
         }
 
-        window.addEventListener('load', function () {
-            fixScrollPosition();
-            hideLoader();
-        });
+        // Wait for the paper sheet drop animation (0.42s) to settle before striking keys
+        setTimeout(typeChar, 340);
     }
 
-    init();
+    createLoader();
+    fixScrollPosition();
+
+    // Safety fallback so the overlay never gets stuck
+    setTimeout(() => {
+        window.__pageLoaderActive = false;
+        hideLoader();
+    }, 2400);
 })();
