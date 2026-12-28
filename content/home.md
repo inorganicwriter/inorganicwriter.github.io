@@ -18,7 +18,7 @@ Undergraduate student at Peking University, majoring in Geographic Information S
 
 ## News
 
-- **2026.12** — Authored an AI4S Earth & Atmospheric Sciences benchmark task (Sentinel-2 radiative-transfer surface reflectance inversion) for [Terminal-Bench Science](https://github.com/harbor-framework/terminal-bench-science/pull/3088)
+- **2026.12** — Atmospheric Sciences task (Task #137, Earth Sciences) merged into [Terminal-Bench-Science](https://www.terminal-bench-science.ai/) ([PR #3088](https://github.com/harbor-framework/terminal-bench-science/pull/3088)); joined as a Task Contributor
 - **2026.11** — Open-sourced [SuperCoder](https://github.com/inorganicwriter/SuperCoder): a desktop orchestrator unifying seven local coding agents
 - **2026.08** — First-author preprint on arXiv: [*SIGNPOST-Bench: Benchmarking Text–Vision Conflict Resolution in MLLMs*](https://arxiv.org/abs/2608.04244)
 - **2026.03** — Paper accepted at **CVPR 2026 Findings**: [*Unified Urban Tuning*](https://openreview.net/forum?id=yXOt8zXthf)

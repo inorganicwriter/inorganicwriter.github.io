@@ -36,11 +36,11 @@ At Peking University, I work with Prof. Fan Zhang on multimodal conflict resolut
 
 # AI4S & Open-Source Systems
 
-> **Terminal-Bench Science (Earth & Atmospheric Sciences)** | Task Author · Dec 2026
+> **Terminal-Bench-Science** | Task Contributor · Dec 2026
 >
-> Built a physics-grounded scientific agent benchmark on multi-temporal Sentinel-2 cloud and shadow surface reflectance inversion via two-stream radiative transfer, with containerized evaluation across 32 scenes.
+> Task Contributor to [Terminal-Bench-Science](https://www.terminal-bench-science.ai/), a benchmark evaluating frontier AI agents on expert-curated scientific research workflows. Contributed Task #137 (Earth Sciences / Atmospheric Sciences) on multi-temporal Sentinel-2 surface reflectance inversion, earning contributor status and paper co-authorship credit for the benchmark release.
 >
-> [GitHub PR #3088](https://github.com/harbor-framework/terminal-bench-science/pull/3088)
+> [Merged PR #3088](https://github.com/harbor-framework/terminal-bench-science/pull/3088) · [Website](https://www.terminal-bench-science.ai/) · [Repository](https://github.com/harbor-framework/terminal-bench-science)
 
 > **SuperCoder** | Creator & System Architect · 2026 – Present
 >

@@ -8,6 +8,14 @@ description: Publications and preprints by Sirun Li across multimodal LLM unders
 
 ---
 
+### Terminal-Bench-Science: Evaluating AI Agents on Research Workflows Across Scientific Domains
+
+*Zenodo DOI 10.5281/zenodo.22110253 · Scientific Agent Benchmark · Paper Forthcoming*
+
+Terminal-Bench-Science Team · Task Contributor (Earth Sciences / Atmospheric Sciences, Task #137).
+
+[Website](https://www.terminal-bench-science.ai/) · [Repository](https://github.com/harbor-framework/terminal-bench-science) · [DOI](https://doi.org/10.5281/zenodo.22110253) · [Merged PR #3088](https://github.com/harbor-framework/terminal-bench-science/pull/3088)
+
 ### SIGNPOST-Bench: Benchmarking Text–Vision Conflict Resolution in Multimodal Large Language Models
 
 *arXiv 2608.04244 · Preprint · MLLM Understanding & Evaluation*
